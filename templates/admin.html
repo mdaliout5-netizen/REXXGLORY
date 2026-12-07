@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080604">
-<title>REX SHADMAN — Master Admin Panel</title>
-<link rel="icon" href="https://i.postimg.cc/KzJq5JMr/channels4-profile.jpg">
+<title>SAKIB VAI YT — Master Admin Panel</title>
+<link rel="icon" href="https://files.catbox.moe/g7t9zs.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -13,7 +13,7 @@
   --bg:#080604;--card:#140e07;--line:#5b3e1c;--line2:#8a5b20;
   --gold:#f8c64e;--gold2:#ffe7a2;--amber:#d88a20;--green:#34d399;--red:#ff5a5f;--cyan:#4bd8d0;
   --text:#fff4dc;--dim:#d6c5a6;--muted:#9f8966;
-  --logo-url:url('https://i.postimg.cc/KzJq5JMr/channels4-profile.jpg');
+  --logo-url:url('https://files.catbox.moe/g7t9zs.png');
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
 html{scroll-behavior:smooth}
@@ -161,7 +161,7 @@ html,body{
 
 @media(max-width:760px){.grid,.field-row{grid-template-columns:1fr}.stat-strip{grid-template-columns:1fr 1fr}}
 
-/* REX mobile viewport + natural page scrolling */
+/* SAKIB mobile viewport + natural page scrolling */
 html{
   min-height:100%;
   width:100%;
@@ -211,7 +211,7 @@ button,a{touch-action:manipulation}
   .row{align-items:flex-start}
 }
 
-/* REX ADMIN: force natural document scrolling on mobile browsers/webviews */
+/* SAKIB ADMIN: force natural document scrolling on mobile browsers/webviews */
 html, body {
   height: auto !important;
   min-height: 100% !important;
@@ -257,6 +257,17 @@ body { position: relative !important; }
   .scroll { max-height: none !important; overflow: visible !important; }
 }
 
+
+/* Create / Reset Password (login screen) */
+.lg-links{display:flex;justify-content:center;margin-top:14px}
+.lg-link{background:transparent;border:0;color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.6px;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:9px;transition:background .16s,color .16s}
+.lg-link:hover{background:rgba(248,198,78,.14);color:var(--gold)}
+.lg-note{font-size:11.5px;color:var(--dim);line-height:1.55;margin:-6px 0 16px}
+.lg-ok{min-height:18px;text-align:center;margin-top:10px;color:#7ee2a0;font-size:12px;font-weight:700}
+#np-form{display:none}
+.show-np #pw-form{display:none}
+.show-np #np-form{display:block}
+.show-np .lg-sub-login{display:none}
 </style>
 </head>
 <body>
@@ -265,8 +276,8 @@ body { position: relative !important; }
 <div id="login-screen">
     <div class="login-card">
         <div class="lg-head">
-            <div class="lg-ic"><img src="https://i.postimg.cc/KzJq5JMr/channels4-profile.jpg" alt="REX SHADMAN"></div>
-            <div><div class="lg-title">REX ADMIN</div><div class="lg-sub">Master Control Access</div></div>
+            <div class="lg-ic"><img src="https://files.catbox.moe/g7t9zs.png" alt="SAKIB VAI YT"></div>
+            <div><div class="lg-title">SAKIB ADMIN</div><div class="lg-sub">Master Control Access</div></div>
         </div>
         <form onsubmit="submitPw(event)">
             <div class="lg-field"><i class="fa-solid fa-lock"></i>
@@ -275,6 +286,26 @@ body { position: relative !important; }
             </div>
             <div id="lg-err" class="lg-err"></div>
             <button class="lg-btn" id="admin-login-btn" type="submit"><i class="fa-solid fa-unlock"></i> Unlock Master Panel</button>
+            <div class="lg-links"><button class="lg-link" type="button" onclick="toggleNewPw(true)"><i class="fa-solid fa-key"></i> Create New Password</button></div>
+        </form>
+        <form id="np-form" onsubmit="submitNewPw(event)">
+            <div class="lg-note">Verify with your current admin password, then set a new one. Use at least 6 characters.</div>
+            <div class="lg-field"><i class="fa-solid fa-lock"></i>
+                <input id="np-old" type="password" placeholder="CURRENT PASSWORD" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" onclick="togglePwField('np-old',this)"><i class="fa-solid fa-eye"></i></button>
+            </div>
+            <div class="lg-field"><i class="fa-solid fa-key"></i>
+                <input id="np-new" type="password" placeholder="NEW PASSWORD" minlength="6" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" onclick="togglePwField('np-new',this)"><i class="fa-solid fa-eye"></i></button>
+            </div>
+            <div class="lg-field"><i class="fa-solid fa-shield-halved"></i>
+                <input id="np-confirm" type="password" placeholder="CONFIRM NEW PASSWORD" minlength="6" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" onclick="togglePwField('np-confirm',this)"><i class="fa-solid fa-eye"></i></button>
+            </div>
+            <div id="np-err" class="lg-err"></div>
+            <div id="np-ok" class="lg-ok"></div>
+            <button class="lg-btn" id="np-btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save New Password</button>
+            <div class="lg-links"><button class="lg-link" type="button" onclick="toggleNewPw(false)"><i class="fa-solid fa-arrow-left"></i> Back to Login</button></div>
         </form>
     </div>
 </div>
@@ -283,15 +314,15 @@ body { position: relative !important; }
 <div class="shell">
     <div class="topbar">
         <div class="tb-left">
-            <div class="tb-ic"><img src="https://i.postimg.cc/KzJq5JMr/channels4-profile.jpg" alt="REX SHADMAN"></div>
-            <div><div class="tb-name">REX SHADMAN ADMIN</div><div class="tb-sub">Master Royal Control Room</div></div>
+            <div class="tb-ic"><img src="https://files.catbox.moe/g7t9zs.png" alt="SAKIB VAI YT"></div>
+            <div><div class="tb-name">SAKIB VAI YT ADMIN</div><div class="tb-sub">Master Royal Control Room</div></div>
         </div>
         <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
     </div>
 
     <div class="admin-intro">
         <div>
-            <div class="intro-kicker">REX SHADMAN • ADMINISTRATION</div>
+            <div class="intro-kicker">SAKIB VAI YT • ADMINISTRATION</div>
             <div class="intro-title">Royal Control Room</div>
         </div>
         <div class="admin-tools">
@@ -440,6 +471,39 @@ async function submitPw(e){
         if(d.ok) showAdminContent();
         else err.innerText = d.error || "Invalid password";
     }catch(ex){ err.innerText = "Network error"; }
+}
+
+function toggleNewPw(on){
+    document.querySelector(".login-card").classList.toggle("show-np", !!on);
+    document.getElementById("lg-err").innerText = "";
+    document.getElementById("np-err").innerText = "";
+    document.getElementById("np-ok").innerText = "";
+    if(!on) ["np-old","np-new","np-confirm"].forEach(id => document.getElementById(id).value = "");
+}
+function togglePwField(id, btn){
+    const p = document.getElementById(id), show = p.type === "password";
+    p.type = show ? "text" : "password";
+    btn.innerHTML = '<i class="fa-solid ' + (show ? "fa-eye-slash" : "fa-eye") + '"></i>';
+}
+async function submitNewPw(e){
+    e.preventDefault();
+    const oldPw = document.getElementById("np-old").value, newPw = document.getElementById("np-new").value, conf = document.getElementById("np-confirm").value;
+    const err = document.getElementById("np-err"), ok = document.getElementById("np-ok"), btn = document.getElementById("np-btn");
+    err.innerText = ""; ok.innerText = "";
+    if(newPw.length < 6){ err.innerText = "New password must be at least 6 characters"; return; }
+    if(newPw !== conf){ err.innerText = "New passwords do not match"; return; }
+    if(newPw === oldPw){ err.innerText = "New password must be different from the current one"; return; }
+    btn.disabled = true;
+    try{
+        const r = await fetch("/api/admin/password/change", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({current_password: oldPw, new_password: newPw})});
+        const d = await r.json();
+        if(d.ok){
+            ok.innerText = "Password updated successfully. Please log in with your new password.";
+            ["np-old","np-new","np-confirm"].forEach(id => document.getElementById(id).value = "");
+            setTimeout(() => { toggleNewPw(false); document.getElementById("pw").focus(); }, 1600);
+        } else err.innerText = d.error || "Could not update password";
+    }catch(ex){ err.innerText = "Network error"; }
+    btn.disabled = false;
 }
 
 function showAdminContent(){
